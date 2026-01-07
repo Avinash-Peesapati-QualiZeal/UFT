@@ -1,0 +1,108 @@
+﻿Option Explicit
+
+Function ProductsLabel()
+	Set ProductsLabel = Browser("SwagLabs").Page("Products").WebElement("Products")
+End Function
+
+
+Function ShoppingCart()
+	Set ShoppingCart = Browser("SwagLabs").Page("Products").WebElement("ShoppingCart")
+End Function
+
+Function Checkout()
+	Set Checkout = Browser("SwagLabs").Page("Products").WebButton("Checkout")
+End Function
+
+Function FirstName()
+	Set FirstName = Browser("SwagLabs").Page("Products").WebEdit("FirstName")
+End Function
+
+Function LastName()
+	Set LastName = Browser("SwagLabs").Page("Products").WebEdit("LastName")
+End Function
+
+Function PostalCode()
+	Set PostalCode = Browser("SwagLabs").Page("Products").WebEdit("PostalCode")
+End Function
+
+Function Continue()
+	Set Continue = Browser("SwagLabs").Page("Products").WebButton("Continue")
+End Function
+
+
+Function Finish()
+	Set Finish = Browser("SwagLabs").Page("Products").WebButton("Finish")
+End Function
+
+
+Function ThankForOrder()
+	Set ThankForOrder = Browser("SwagLabs").Page("Products").WebElement("ThankForOrder")
+End Function
+
+Sub ValidateProductsPage()
+	If ProductsLabel.Exist(5) Then
+		ProductsLabel.Highlight(HIGHLIGHT_FLASH)
+		Reporter.ReportEvent micPass, "Validate Products Page",  "Products Page displayed"
+		Wait 10
+	else
+		Reporter.ReportEvent micFail, "Validate Products Page",  "Products Page not displayed"
+	End If
+End Sub
+
+
+
+Sub AddProductstoCart(numberOfProducts)
+	Dim cartBadgeDesc
+	Dim counter
+	Dim productsButtons
+	Set cartBadgeDesc = Description.Create
+	cartBadgeDesc("micclass").Value = "WebElement"
+	cartBadgeDesc("name").Value = "Add to cart"
+	
+	Set productsButtons = Browser("SwagLabs").Page("Products").ChildObjects(cartBadgeDesc)
+	counter = 0
+	If productsButtons.Count >= CInt(numberOfProducts) Then
+		while(counter < CInt(numberOfProducts) )
+			If productsButtons(counter).Exist(2) Then
+				productsButtons(counter).Click
+				Reporter.ReportEvent micDone, "Add Product", "Product " & (counter + 1) & " added to cart"
+			Else
+				Reporter.ReportEvent micFail, "Add Product",  "Add to cart button not found for product " & (counter + 1)
+				Exit Sub
+			End If
+			counter = counter + 1
+		wend
+	Else 
+		Reporter.ReportEvent micFail, "Add Product",  "Failed to add Products. Available product count " & productsButtons.Count & " is lessthan required  " & numberOfProducts
+	End If
+	
+End Sub
+
+Sub CompletePurchase(dataDict)
+	ShoppingCart.Highlight(HIGHLIGHT_FLASH)
+	ShoppingCart.Click
+	
+	Checkout.Highlight(HIGHLIGHT_FLASH)
+	Checkout.Click
+	
+	FirstName.Set dataDict("FirstName")
+	LastName.Set dataDict("LastName")
+	PostalCode.Set dataDict("ZipCode")
+	
+	Continue.Highlight(HIGHLIGHT_FLASH)
+	Continue.Click
+	
+	Finish.Highlight(HIGHLIGHT_FLASH)
+	Finish.Click
+	
+	If ThankForOrder.Exist(5) Then
+		ThankForOrder.Highlight(HIGHLIGHT_FLASH)
+		Reporter.ReportEvent micPass, "Validate Order confirmation",  " Order confirmation message displayed"
+		Wait 10
+	else
+		Reporter.ReportEvent micFail, "Validate Order confirmation",  " Order confirmation message not displayed"
+	End If
+	
+	
+	
+End Sub

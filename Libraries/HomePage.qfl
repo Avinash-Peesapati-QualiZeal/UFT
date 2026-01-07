@@ -1,0 +1,49 @@
+﻿Option Explicit
+
+Function LeftMenu()
+	Set LeftMenu = Browser("SwagLabs").Page("Home").WebButton("LeftMenu")
+End Function
+
+Function AllItems()
+	Set AllItems = Browser("SwagLabs").Page("Home").Link("AllItems")
+End Function
+
+Function Logout()
+	Set Logout = Browser("SwagLabs").Page("Home").Link("Logout")
+End Function
+
+Function About()
+	Set About = Browser("SwagLabs").Page("Home").Link("About")
+End Function
+
+Function ResetAppState()
+	Set ResetAppState = Browser("SwagLabs").Page("Home").Link("ResetAppState")
+End Function
+
+Sub ValidateLeftMenuItems()
+	LeftMenu.Click
+	If AllItems.Exist(5) Then
+		AllItems.Highlight(HIGHLIGHT_FLASH)
+		Reporter.ReportEvent micPass, "Validate All Items",  "All Items link displayed"
+	else
+		Reporter.ReportEvent micFail, "Validate All Items",  "All Items link not displayed"
+	End If
+	If About.Exist(5) Then
+		About.Highlight(HIGHLIGHT_FLASH)
+		Reporter.ReportEvent micPass, "Validate About",  "About link displayed"
+	else
+		Reporter.ReportEvent micFail, "Validate About",  "About link not displayed"
+	End If
+	If Logout.Exist(5) Then
+		Logout.Highlight(HIGHLIGHT_FLASH)
+		Reporter.ReportEvent micPass, "Validate Logout",  "Logout link displayed"
+	else
+		Reporter.ReportEvent micFail, "Validate Logout",  "Logout link not displayed"
+	End If
+	If ResetAppState.Exist(5) Then
+		ResetAppState.Highlight(HIGHLIGHT_FLASH)
+		Reporter.ReportEvent micPass, "Validate Reset App State",  "Reset App State link displayed"
+	else
+		Reporter.ReportEvent micFail, "Validate Reset App State",  "Reset App State link not displayed"
+	End If
+End Sub

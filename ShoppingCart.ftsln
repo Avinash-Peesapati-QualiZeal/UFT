@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+# SharpDevelop 4.1.3.0
+Project("") = "LoginTest", "Tests\LoginTest\Test.tsp", "4660027F-B502-41C3-94EB-4D5928017C1F"
+	ProjectSection(ProjectMetadata) = HP.UFT.ProjectSystem.Dynamic.ProjectMetadata
+		PathInformation = D:\POC\UFT\POC\Tests\LoginTest\Test.tsp
+		Keyword = QTP
+		OpenAsReadOnly = False
+	EndProjectSection
+EndProject
+Project("") = "ProductsTest", "Tests\ProductsTest\Test.tsp", "9F928B0F-5171-48CA-852E-621C3E36C39C"
+	ProjectSection(ProjectMetadata) = HP.UFT.ProjectSystem.Dynamic.ProjectMetadata
+		PathInformation = D:\POC\UFT\POC\Tests\ProductsTest\Test.tsp
+		Keyword = QTP
+		OpenAsReadOnly = False
+	EndProjectSection
+EndProject
+Project("") = "RunAllTests", "Tests\RunAllTests\Test.tsp", "96747513-9F8F-4754-B0C6-7426D3993298"
+	ProjectSection(ProjectMetadata) = HP.UFT.ProjectSystem.Dynamic.ProjectMetadata
+		PathInformation = D:\POC\UFT\POC\Tests\RunAllTests\Test.tsp
+		Keyword = QTP
+		OpenAsReadOnly = False
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		4660027F-B502-41C3-94EB-4D5928017C1F.Debug|Any CPU.Build.0 = Debug|Any CPU
+		4660027F-B502-41C3-94EB-4D5928017C1F.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		4660027F-B502-41C3-94EB-4D5928017C1F.Release|Any CPU.Build.0 = Release|Any CPU
+		4660027F-B502-41C3-94EB-4D5928017C1F.Release|Any CPU.ActiveCfg = Release|Any CPU
+		9F928B0F-5171-48CA-852E-621C3E36C39C.Debug|Any CPU.Build.0 = Debug|Any CPU
+		9F928B0F-5171-48CA-852E-621C3E36C39C.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		9F928B0F-5171-48CA-852E-621C3E36C39C.Release|Any CPU.Build.0 = Release|Any CPU
+		9F928B0F-5171-48CA-852E-621C3E36C39C.Release|Any CPU.ActiveCfg = Release|Any CPU
+		96747513-9F8F-4754-B0C6-7426D3993298.Debug|Any CPU.Build.0 = Debug|Any CPU
+		96747513-9F8F-4754-B0C6-7426D3993298.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		96747513-9F8F-4754-B0C6-7426D3993298.Release|Any CPU.Build.0 = Release|Any CPU
+		96747513-9F8F-4754-B0C6-7426D3993298.Release|Any CPU.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(Function Libraries) = postProject
+		LoginPage = D:\POC\UFT\POC\Libraries\LoginPage.qfl
+		ExcelLib = D:\POC\UFT\POC\Libraries\ExcelLib.vbs
+		Environment = D:\POC\UFT\POC\Libraries\Environment.vbs
+		ProductsPage = D:\POC\UFT\POC\Libraries\ProductsPage.qfl
+		HomePage = D:\POC\UFT\POC\Libraries\HomePage.qfl
+	EndGlobalSection
+EndGlobal

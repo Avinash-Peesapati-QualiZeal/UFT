@@ -1,0 +1,42 @@
+﻿Option Explicit
+
+Function LoginUserName()
+	Set LoginUserName = Browser("SwagLabs").Page("Login").WebEdit("UserName")
+End Function
+
+Function LoginPassword()
+	Set LoginPassword = Browser("SwagLabs").Page("Login").WebEdit("Password")
+End Function
+
+Function LoginButton()
+	Set LoginButton = Browser("SwagLabs").Page("Login").WebButton("Login")
+End Function
+
+Function LoginError()
+	Set LoginError = Browser("SwagLabs").Page("Login").WebElement("ErrorMessage")
+End Function
+
+Sub LaunchApp()
+	SystemUtil.Run "chrome.exe", Environment("APP_URL")
+End Sub
+
+Sub CloseBrowser()
+	On Error Resume Next
+	Browser("SwagLabs").CloseAllTabs()	
+End Sub
+
+Sub Login(testData)
+	LoginUserName.Set testData("UserName")
+	LoginPassword.Set testData("Password")
+	LoginButton.Click
+End Sub
+
+Sub ValidateInvalidLogin()
+	If LoginError.Exist(5) Then
+		LoginError.Highlight(HIGHLIGHT_FLASH)
+		Reporter.ReportEvent micPass, "Error Validation",  "Error message displayed"
+		Wait 10
+	else
+		Reporter.ReportEvent micFail, "Error Validation",  "Error message not displayed"
+	End If
+End Sub
